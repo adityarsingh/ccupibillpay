@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import banksData from "../data/banks.json";
+import { formatCheckedDate } from "../lib/upi";
 
 export default function BankTable() {
     const [search, setSearch] = useState("");
@@ -61,10 +62,10 @@ export default function BankTable() {
                                                 href={bank.source}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                aria-label={`${bank.name}: bank's page, checked 24 Dec 2026`}
+                                                aria-label={`${bank.name}: bank's page, checked ${formatCheckedDate(bank.checked)}`}
                                                 className="inline-block mt-1 text-blue-400 underline hover:text-blue-300"
                                             >
-                                                Bank&apos;s page, checked 24 Dec 2026
+                                                Bank&apos;s page, checked {formatCheckedDate(bank.checked)}
                                             </a>
                                         </td>
                                     </tr>

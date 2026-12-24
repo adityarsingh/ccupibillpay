@@ -10,6 +10,7 @@ export default function IDGenerator() {
     const [selectedBank, setSelectedBank] = useState("");
     const [generatedID, setGeneratedID] = useState("");
     const [error, setError] = useState("");
+    const [copyStatus, setCopyStatus] = useState("");
 
     // Get current bank details
     const currentBank = banksData.find(b => b.id === selectedBank);
@@ -18,12 +19,23 @@ export default function IDGenerator() {
     const handleGenerate = () => {
         setError("");
         setGeneratedID("");
+        setCopyStatus("");
 
         if (!currentBank) return;
 
         const result = buildUpiId(currentBank, { card: cardNumber, mobile: mobileNumber });
         if ("error" in result) setError(result.error);
         else setGeneratedID(result.id);
+    };
+
+    const handleCopy = async () => {
+        setCopyStatus("");
+        try {
+            await navigator.clipboard.writeText(generatedID);
+            setCopyStatus("Copied");
+        } catch {
+            setCopyStatus("Couldn't copy. Select the ID and copy it yourself.");
+        }
     };
 
     const handleBankChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
@@ -35,14 +47,8 @@ export default function IDGenerator() {
     };
 
     const handleCardInput = (e: React.ChangeEvent<HTMLInputElement>) => {
-        let val = e.target.value;
-
-        // Group digits in fours. Anything else is left as typed so buildUpiId can reject it.
-        if (inputType === "card_full" && /^[\d\s]*$/.test(val)) {
-            val = val.replace(/\s/g, "").replace(/(\d{4})(?=\d)/g, "$1 ");
-        }
-
-        setCardNumber(val);
+        // Shown exactly as typed: regrouping here would move the caret and scramble edits.
+        setCardNumber(e.target.value);
         setGeneratedID("");
         setError("");
     };
@@ -128,12 +134,19 @@ export default function IDGenerator() {
                 {generatedID && (
                     <div className="mt-6 p-4 rounded-xl bg-blue-500/10 border border-blue-500/20 text-center animate-in fade-in slide-in-from-bottom-4 duration-500">
                         <p className="text-sm text-blue-300 mb-1">Your Bill Pay UPI ID</p>
-                        <button type="button" aria-label={`Copy UPI ID ${generatedID}`} className="w-full flex items-center justify-center gap-2 group cursor-pointer" onClick={() => navigator.clipboard.writeText(generatedID)}>
-                            <span className="min-w-0 text-xl md:text-2xl font-mono font-bold text-white tracking-wide break-all">
-                                {generatedID}
-                            </span>
-                            <svg className="w-5 h-5 shrink-0 text-blue-400 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+                        <p className="select-all text-xl md:text-2xl font-mono font-bold text-white tracking-wide break-all">
+                            {generatedID}
+                        </p>
+                        <button
+                            type="button"
+                            onClick={handleCopy}
+                            className="mt-3 px-4 py-2 rounded-lg border border-white/10 bg-white/5 hover:bg-white/10 text-sm font-medium text-blue-300 transition-colors"
+                        >
+                            Copy UPI ID
                         </button>
+                        <p role="status" className="text-xs text-blue-200 mt-2">
+                            {copyStatus}
+                        </p>
                         <p className="text-xs text-gray-500 mt-3">
                             *Please verify with your bank app before paying.
                         </p>

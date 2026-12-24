@@ -27,6 +27,10 @@ export function buildUpiId(bank: Bank, input: { card: string; mobile?: string })
         };
     }
 
+    if (!lastFourOnly && !passesLuhn(card)) {
+        return { error: "That card number doesn't look right. Check each digit." };
+    }
+
     let digits = card;
     if (lastFourOnly) {
         const mobile = normaliseMobile(input.mobile ?? "");
@@ -39,9 +43,32 @@ export function buildUpiId(bank: Bank, input: { card: string; mobile?: string })
     return { id: `${bank.prefix ?? ""}${digits}${bank.suffix ?? ""}${bank.handle}` };
 }
 
+function passesLuhn(digits: string): boolean {
+    let sum = 0;
+    for (let i = 0; i < digits.length; i++) {
+        let n = Number(digits[digits.length - 1 - i]);
+        if (i % 2 === 1) n = n > 4 ? n * 2 - 9 : n * 2;
+        sum += n;
+    }
+    return sum % 10 === 0;
+}
+
 function normaliseMobile(value: string): string | null {
-    let digits = value.replace(/\D/g, "");
+    const compact = value.replace(/[\s()-]/g, "");
+    if (!/^\+?\d+$/.test(compact)) return null;
+
+    let digits = compact.replace("+", "");
+    // With a "+", the first digits are a country code, and only India's will do.
+    if (compact.startsWith("+") && !(digits.length === 12 && digits.startsWith("91"))) return null;
     if (digits.length === 12 && digits.startsWith("91")) digits = digits.slice(2);
     else if (digits.length === 11 && digits.startsWith("0")) digits = digits.slice(1);
     return /^[6-9]\d{9}$/.test(digits) ? digits : null;
+}
+
+const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+// Formatted by hand so the server and the browser cannot render it differently.
+export function formatCheckedDate(isoDate: string): string {
+    const [year, month, day] = isoDate.split("-").map(Number);
+    return `${day} ${months[month - 1]} ${year}`;
 }

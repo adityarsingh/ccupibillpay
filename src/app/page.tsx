@@ -30,7 +30,7 @@ export default function Home() {
             <br />We are not affiliated with NPCI or any bank.
           </p>
           <p className="text-xs text-gray-600">
-            © 2025 UPI Bill Pay. Built for Digital India.
+            © UPI Bill Pay. Built for Digital India.
           </p>
         </div>
       </footer>
