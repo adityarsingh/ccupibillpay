@@ -21,7 +21,7 @@ export default function Hero() {
                 </h1>
 
                 <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed animate-in fade-in slide-in-from-bottom-4 duration-700 delay-200">
-                    Find your bank&apos;s unique UPI handle format and pay your credit card bills instantly from any UPI app like GPay, PhonePe, or Paytm.
+                    Find your bank&apos;s UPI ID format and pay your credit card bill from a UPI app.
                 </p>
 
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-in fade-in slide-in-from-bottom-4 duration-700 delay-300">

@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import banksData from "../data/banks.json";
+import { buildUpiId } from "../lib/upi";
 
 export default function IDGenerator() {
     const [cardNumber, setCardNumber] = useState("");
@@ -18,53 +19,27 @@ export default function IDGenerator() {
         setError("");
         setGeneratedID("");
 
-        if (!selectedBank) return;
+        if (!currentBank) return;
 
-        if (inputType === "card_full") {
-            if (!cardNumber) return;
+        const result = buildUpiId(currentBank, { card: cardNumber, mobile: mobileNumber });
+        if ("error" in result) setError(result.error);
+        else setGeneratedID(result.id);
+    };
 
-            const cleanCard = cardNumber.replace(/\s/g, "");
-            if (selectedBank === 'amex' && cleanCard.length !== 15) {
-                setError("American Express cards must be 15 digits.");
-                return;
-            } else if (selectedBank !== 'amex' && cleanCard.length !== 16) {
-                setError("Credit card number must be 16 digits.");
-                return;
-            }
-
-            const prefix = currentBank?.prefix || "";
-            const suffix = currentBank?.suffix || ""; // e.g. .cc for IDFC
-            setGeneratedID(`${prefix}${cleanCard}${suffix}${currentBank?.handle}`);
-        } else if (inputType === "mobile_last4") {
-            if (!mobileNumber || !cardNumber) return;
-
-            const cleanMobile = mobileNumber.replace(/\D/g, "");
-            if (cleanMobile.length !== 10) {
-                setError("Mobile number must be 10 digits.");
-                return;
-            }
-
-            const cleanCard = cardNumber.replace(/\s/g, "");
-            if (cleanCard.length !== 4) {
-                setError("Please enter exactly the last 4 digits of your card.");
-                return;
-            }
-
-            const prefix = currentBank?.prefix || "";
-            setGeneratedID(`${prefix}${cleanMobile}${cleanCard}${currentBank?.handle}`);
-        }
+    const handleBankChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+        setSelectedBank(e.target.value);
+        setCardNumber("");
+        setMobileNumber("");
+        setGeneratedID("");
+        setError("");
     };
 
     const handleCardInput = (e: React.ChangeEvent<HTMLInputElement>) => {
-        let val = e.target.value.replace(/\D/g, "");
+        let val = e.target.value;
 
-        if (inputType === "card_full") {
-            if (val.length > 16) val = val.slice(0, 16);
-            // Add spaces
-            val = val.replace(/(\d{4})(?=\d)/g, "$1 ");
-        } else {
-            // Just last 4 digits
-            if (val.length > 4) val = val.slice(0, 4);
+        // Group digits in fours. Anything else is left as typed so buildUpiId can reject it.
+        if (inputType === "card_full" && /^[\d\s]*$/.test(val)) {
+            val = val.replace(/\s/g, "").replace(/(\d{4})(?=\d)/g, "$1 ");
         }
 
         setCardNumber(val);
@@ -73,20 +48,10 @@ export default function IDGenerator() {
     };
 
     const handleMobileInput = (e: React.ChangeEvent<HTMLInputElement>) => {
-        let val = e.target.value.replace(/\D/g, "");
-        if (val.length > 10) val = val.slice(0, 10);
-        setMobileNumber(val);
+        setMobileNumber(e.target.value);
         setGeneratedID("");
         setError("");
     };
-
-    // Reset inputs when bank changes
-    useEffect(() => {
-        setCardNumber("");
-        setMobileNumber("");
-        setGeneratedID("");
-        setError("");
-    }, [selectedBank]);
 
     return (
         <div className="w-full max-w-md mx-auto p-6 md:p-8 rounded-2xl glass-panel relative overflow-hidden transition-all duration-300">
@@ -97,10 +62,11 @@ export default function IDGenerator() {
 
             <div className="space-y-4">
                 <div>
-                    <label className="block text-sm font-medium mb-1 text-muted-foreground">Select Bank</label>
+                    <label htmlFor="bank" className="block text-sm font-medium mb-1 text-muted-foreground">Select Bank</label>
                     <select
+                        id="bank"
                         value={selectedBank}
-                        onChange={(e) => setSelectedBank(e.target.value)}
+                        onChange={handleBankChange}
                         className="w-full px-4 py-3 rounded-lg bg-black/40 border border-white/10 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition-all appearance-none text-gray-200"
                     >
                         <option value="" disabled>Select your bank</option>
@@ -116,29 +82,30 @@ export default function IDGenerator() {
                     <div className="space-y-4 animate-in fade-in slide-in-from-top-2">
                         {inputType === "mobile_last4" && (
                             <div>
-                                <label className="block text-sm font-medium mb-1 text-muted-foreground">Registered Mobile Number</label>
+                                <label htmlFor="mobile" className="block text-sm font-medium mb-1 text-muted-foreground">Registered Mobile Number</label>
                                 <input
-                                    type="text"
+                                    id="mobile"
+                                    type="tel"
                                     value={mobileNumber}
                                     onChange={handleMobileInput}
                                     placeholder="98765 43210"
                                     className="w-full px-4 py-3 rounded-lg bg-black/40 border border-white/10 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition-all placeholder:text-gray-600 font-mono"
-                                    maxLength={10}
                                 />
                             </div>
                         )}
 
                         <div>
-                            <label className="block text-sm font-medium mb-1 text-muted-foreground">
+                            <label htmlFor="card" className="block text-sm font-medium mb-1 text-muted-foreground">
                                 {inputType === "card_full" ? "Credit Card Number" : "Last 4 Digits of Credit Card"}
                             </label>
                             <input
+                                id="card"
                                 type="text"
+                                inputMode="numeric"
                                 value={cardNumber}
                                 onChange={handleCardInput}
                                 placeholder={inputType === "card_full" ? "0000 0000 0000 0000" : "1234"}
                                 className="w-full px-4 py-3 rounded-lg bg-black/40 border border-white/10 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition-all placeholder:text-gray-600 font-mono"
-                                maxLength={inputType === "card_full" ? 19 : 4}
                             />
                         </div>
                     </div>
@@ -153,7 +120,7 @@ export default function IDGenerator() {
                 </button>
 
                 {error && (
-                    <div className="mt-4 p-3 rounded-lg bg-red-500/10 border border-red-500/20 text-center animate-in fade-in">
+                    <div role="alert" className="mt-4 p-3 rounded-lg bg-red-500/10 border border-red-500/20 text-center animate-in fade-in">
                         <p className="text-xs text-red-300">{error}</p>
                     </div>
                 )}
@@ -161,12 +128,12 @@ export default function IDGenerator() {
                 {generatedID && (
                     <div className="mt-6 p-4 rounded-xl bg-blue-500/10 border border-blue-500/20 text-center animate-in fade-in slide-in-from-bottom-4 duration-500">
                         <p className="text-sm text-blue-300 mb-1">Your Bill Pay UPI ID</p>
-                        <div className="flex items-center justify-center gap-2 group cursor-pointer" onClick={() => navigator.clipboard.writeText(generatedID)}>
-                            <p className="text-xl md:text-2xl font-mono font-bold text-white tracking-wide break-all">
+                        <button type="button" aria-label={`Copy UPI ID ${generatedID}`} className="w-full flex items-center justify-center gap-2 group cursor-pointer" onClick={() => navigator.clipboard.writeText(generatedID)}>
+                            <span className="min-w-0 text-xl md:text-2xl font-mono font-bold text-white tracking-wide break-all">
                                 {generatedID}
-                            </p>
-                            <svg className="w-5 h-5 text-blue-400 opacity-0 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
-                        </div>
+                            </span>
+                            <svg className="w-5 h-5 shrink-0 text-blue-400 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+                        </button>
                         <p className="text-xs text-gray-500 mt-3">
                             *Please verify with your bank app before paying.
                         </p>

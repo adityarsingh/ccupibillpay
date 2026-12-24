@@ -1,20 +1,20 @@
 export default function FAQ() {
     const faqs = [
         {
-            q: "Is it safe to share my credit card number?",
-            a: "This tool runs entirely in your browser. We do not store, save, or transmit your card number anywhere. The UPI ID generation happens locally."
+            q: "Is it safe to enter my card number?",
+            a: "The UPI ID is made in your browser. This site does not store or send your card or mobile digits. If you tap Google Pay or PhonePe, the ID is passed to that app."
         },
         {
             q: "What is the transaction limit?",
-            a: "As of 2025, the limit for credit card bill payments via UPI is generally ₹5 Lakh per transaction, but this depends on your bank and UPI app limits."
+            a: "Limits depend on your bank and UPI app. Check them before you pay."
         },
         {
             q: "Which banks are supported?",
-            a: "Most major Indian banks including HDFC, SBI, Axis, ICICI, Kotak, and Yes Bank support direct UPI ID payments. See the table above for a full list."
+            a: "SBI Card, IDFC FIRST Bank, American Express, Axis Bank, ICICI Bank and AU Small Finance Bank. HDFC and Yes Bank are not listed because we could not find an official UPI ID format for them. Use your bank's app instead."
         },
         {
             q: "How long does settlement take?",
-            a: "Payments made via valid UPI bill pay handles are typically settled instantly or within T+1 working days depending on the BBPS network."
+            a: "It depends on your bank. Pay before the due date and check that the payment shows on your card."
         }
     ];
 

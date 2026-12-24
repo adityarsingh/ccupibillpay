@@ -1,5 +1,4 @@
 import Hero from "@/components/Hero";
-import Stats from "@/components/Stats";
 import IDGenerator from "@/components/IDGenerator";
 import BankTable from "@/components/BankTable";
 import Guide from "@/components/Guide";
@@ -17,8 +16,6 @@ export default function Home() {
       <section className="w-full relative z-10 -mt-10 px-4 mb-24">
         <IDGenerator />
       </section>
-
-      <Stats />
 
       <BankTable />
 

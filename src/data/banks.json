@@ -1,20 +1,14 @@
 [
   {
-    "id": "hdfc",
-    "name": "HDFC Bank",
-    "handle": "@hdfcbankcc",
-    "format": "Credit Card Number + @hdfcbankcc",
-    "example": "4123456789012345@hdfcbankcc",
-    "inputType": "card_full"
-  },
-  {
     "id": "sbi",
     "name": "SBI Card",
     "handle": "@sbi",
     "format": "sbicard. + Credit Card Number + @sbi",
     "example": "sbicard.4123456789012345@sbi",
     "inputType": "card_full",
-    "prefix": "sbicard."
+    "prefix": "sbicard.",
+    "source": "https://www.sbicard.com/en/personal/pay.page",
+    "checked": "2026-12-24"
   },
   {
     "id": "idfc",
@@ -23,15 +17,9 @@
     "format": "Credit Card Number + .cc + @idfcbank",
     "example": "4123456789012345.cc@idfcbank",
     "inputType": "card_full",
-    "suffix": ".cc"
-  },
-  {
-    "id": "yes",
-    "name": "Yes Bank",
-    "handle": "@yesbank",
-    "format": "Credit Card Number + @yesbank",
-    "example": "4123456789012345@yesbank",
-    "inputType": "card_full"
+    "suffix": ".cc",
+    "source": "https://www.idfcfirst.bank.in/finfirst-blogs/credit-card/ways-to-make-credit-card-bill-payment",
+    "checked": "2026-12-24"
   },
   {
     "id": "amex",
@@ -40,7 +28,9 @@
     "format": "aebc + 15-Digit Card Number + @sc",
     "example": "aebc371234567890123@sc",
     "inputType": "card_full",
-    "prefix": "aebc"
+    "prefix": "aebc",
+    "source": "https://www.americanexpress.com/in/customer-service/payments-statements-and-balance/making-a-payment.html",
+    "checked": "2026-12-24"
   },
   {
     "id": "axis",
@@ -49,7 +39,9 @@
     "format": "cc.91 + Mobile No + Last 4 Digits + @axisbank",
     "example": "cc.9198123456781212@axisbank",
     "inputType": "mobile_last4",
-    "prefix": "cc.91"
+    "prefix": "cc.91",
+    "source": "https://www.axis.bank.in/blogs/credit-card/how-to-pay-your-loan-emi-and-credit-card-dues-using-upi",
+    "checked": "2026-12-24"
   },
   {
     "id": "icici",
@@ -58,7 +50,9 @@
     "format": "ccpay. + Mobile No + Last 4 Digits + @icici",
     "example": "ccpay.98123456781212@icici",
     "inputType": "mobile_last4",
-    "prefix": "ccpay."
+    "prefix": "ccpay.",
+    "source": "https://www.icici.bank.in/personal-banking/debt-service/hassle-free-payment-options",
+    "checked": "2026-12-24"
   },
   {
     "id": "au",
@@ -67,6 +61,8 @@
     "format": "aucc. + Mobile No + Last 4 Digits + @aubank",
     "example": "aucc.98123456781212@aubank",
     "inputType": "mobile_last4",
-    "prefix": "aucc."
+    "prefix": "aucc.",
+    "source": "https://www.au.bank.in/credit-cards-bill-payment",
+    "checked": "2026-12-24"
   }
 ]

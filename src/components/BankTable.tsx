@@ -25,6 +25,7 @@ export default function BankTable() {
                     <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
                     <input
                         type="text"
+                        aria-label="Search bank or handle"
                         placeholder="Search bank or handle..."
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
@@ -38,23 +39,33 @@ export default function BankTable() {
                     <table className="w-full text-left text-sm">
                         <thead className="bg-white/5 text-gray-400 uppercase tracking-wider font-medium text-xs">
                             <tr>
-                                <th className="px-6 py-4">Bank Name</th>
-                                <th className="px-6 py-4">UPI Handle</th>
-                                <th className="px-6 py-4 hidden md:table-cell">Example Format</th>
+                                <th className="px-3 md:px-6 py-4">Bank Name</th>
+                                <th className="px-6 py-4 hidden md:table-cell">UPI Handle</th>
+                                <th className="px-3 md:px-6 py-4">UPI ID Format</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-white/10">
                             {filteredBanks.length > 0 ? (
                                 filteredBanks.map((bank) => (
                                     <tr key={bank.id} className="hover:bg-white/5 transition-colors">
-                                        <td className="px-6 py-4 font-medium text-gray-200">
+                                        <td className="px-3 md:px-6 py-4 font-medium text-gray-200">
                                             {bank.name}
                                         </td>
-                                        <td className="px-6 py-4 text-blue-300 font-mono">
+                                        <td className="px-6 py-4 text-blue-300 font-mono hidden md:table-cell">
                                             {bank.handle}
                                         </td>
-                                        <td className="px-6 py-4 text-gray-500 hidden md:table-cell font-mono text-xs">
-                                            {bank.example}
+                                        <td className="px-3 md:px-6 py-4 text-xs">
+                                            <p className="text-gray-300">{bank.format}</p>
+                                            <p className="text-gray-500 font-mono break-all mt-1">{bank.example}</p>
+                                            <a
+                                                href={bank.source}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                aria-label={`${bank.name}: bank's page, checked 24 Dec 2026`}
+                                                className="inline-block mt-1 text-blue-400 underline hover:text-blue-300"
+                                            >
+                                                Bank&apos;s page, checked 24 Dec 2026
+                                            </a>
                                         </td>
                                     </tr>
                                 ))

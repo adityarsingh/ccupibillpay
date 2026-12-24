@@ -2,7 +2,7 @@ export default function Guide() {
     const steps = [
         {
             title: "Generate UPI ID",
-            desc: "Enter your 16-digit credit card number and select your bank above to get your unique bill payment UPI ID.",
+            desc: "Select your bank above and enter the digits it asks for to get your bill payment UPI ID.",
             icon: "1"
         },
         {
@@ -12,12 +12,12 @@ export default function Guide() {
         },
         {
             title: "Enter & Verify",
-            desc: "Paste the generated ID (e.g., 1234... @apl). The name usually appears as 'Bank Card Bill' or similar.",
+            desc: "Paste the ID. Check the name your UPI app shows. If it does not look right, do not pay.",
             icon: "3"
         },
         {
             title: "Pay Bill",
-            desc: "Enter the bill amount and complete the payment. It's settled instantly by NPCI BBPS.",
+            desc: "Enter the bill amount and pay. Then check that the payment shows on your card.",
             icon: "4"
         }
     ];
@@ -27,7 +27,7 @@ export default function Guide() {
             <div className="max-w-6xl mx-auto px-4">
                 <div className="text-center mb-16">
                     <h2 className="text-3xl font-bold text-white mb-4">How It Works</h2>
-                    <p className="text-gray-400">Simple steps to clear your dues instantly</p>
+                    <p className="text-gray-400">Four steps to pay your card bill</p>
                 </div>
 
                 <div className="grid md:grid-cols-4 gap-8">

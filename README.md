@@ -7,10 +7,9 @@ A premium, privacy-focused web application to help users generate UPI IDs for cr
 
 ## 🚀 Features
 
-- **Secure ID Generation**: Instantly generate UPI IDs for major Indian banks (HDFC, SBI, ICICI, Amex, Axis, etc.).
-- **Privacy First**: All processing happens client-side. No card data is stored or transmitted.
-- **Visual Analytics**: Interactive dashboard showing UPI ecosystem growth stats.
-- **Bank Directory**: Searchable database of supported banks and their bill pay handles.
+- **Secure ID Generation**: Generate UPI IDs for SBI Card, IDFC FIRST Bank, American Express, Axis Bank, ICICI Bank and AU Small Finance Bank. HDFC and Yes Bank are not listed because we could not find an official UPI ID format for them.
+- **Privacy First**: The UPI ID is made in your browser. The site does not store or send your card or mobile digits.
+- **Bank Directory**: Searchable list of supported banks, their formats and a link to each bank's page.
 - **Responsive Design**: Built with a "dark mode first" premium aesthetic using Tailwind CSS v4.
 
 ## 🛠️ Tech Stack
@@ -38,6 +37,11 @@ A premium, privacy-focused web application to help users generate UPI IDs for cr
    npm run dev
    ```
    Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+4. **Run tests**
+   ```bash
+   npm test
+   ```
 
 ## 🚢 Deployment
 

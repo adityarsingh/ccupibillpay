@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "UPI Bill Pay | Pay Credit Card Bills UPI",
-  description: "Generate UPI IDs for credit card limits, check bank handles, and view ecosystem stats.",
+  description: "Make a UPI ID to pay your credit card bill, with a link to each bank's page.",
   viewport: "width=device-width, initial-scale=1, maximum-scale=1",
 };
 
