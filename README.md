@@ -1,5 +1,7 @@
 # UPI Bill Pay Tool 💳
 
+This tool now lives at [nologs.in/upi](https://nologs.in/upi/). The old address, upiccbillpay.nologs.in, redirects there (see `netlify.toml`). The code here is no longer updated.
+
 A premium, privacy-focused web application to help users generate UPI IDs for credit card bill payments.
 
 ![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)
