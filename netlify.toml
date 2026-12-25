@@ -1,0 +1,7 @@
+# UPI bill pay is now a page on nologs.in. This site only sends people there.
+# Browsers keep the bank in the address, as in #axis, when they follow this.
+[[redirects]]
+  from = "/*"
+  to = "https://nologs.in/upi/"
+  status = 301
+  force = true
